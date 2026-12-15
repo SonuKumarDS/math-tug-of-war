@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Tug of War</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Math Tug of War</h1><nav id="nav"></nav></header>
+<main>
+<section id="v-home" class="view"><div class="card"><h2>Pick a match</h2>
+ <div class="modes" id="modes"><button data-m="computer" class="on">Vs Computer</button><button data-m="local">Local 2 players</button><button data-m="online">Online</button></div>
+ <label>Difficulty<select id="diff"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+ <label id="guestRow">Your name (guest)<input id="pname" maxlength="20" placeholder="Guest"></label>
+ <label id="p2Row" hidden>Player 2 name<input id="p2name" maxlength="20" placeholder="Player 2"></label>
+ <div id="onlineRow" hidden><button id="createRoom">Create room</button><input id="joinCode" maxlength="4" placeholder="Room code"><button id="joinRoom">Join room</button></div>
+ <p id="wait" class="wait" hidden></p>
+ <button id="startBtn" class="primary">Start game</button><p id="homeMsg" class="msg"></p></div></section>
+<section id="v-game" class="view" hidden>
+ <div class="hud"><div id="scA"></div><div id="timer">60</div><div id="scB"></div></div>
+ <div class="arena"><div class="goal l"></div><div class="goal r"></div><div class="rope"></div><div id="knot"><span class="tl">🧑</span><span class="fl">🚩</span><span class="tr">🧒</span></div></div>
+ <div class="panels">
+  <div class="panel"><h3 class="pn"></h3><div class="q"></div><div class="qt"></div><form><input inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="primary">Pull</button></form></div>
+  <div class="panel"><h3 class="pn"></h3><div class="q"></div><div class="qt"></div><form><input inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="primary">Pull</button></form></div>
+ </div><p><button id="quit">Quit game</button></p>
+ <div id="result" hidden><div class="card"><h2 id="resTitle"></h2><p id="resText"></p><button class="primary" id="again">Back to menu</button></div></div></section>
+<section id="v-auth" class="view" hidden><form class="card" id="authForm"><h2 id="authTitle">Log in</h2>
+ <label id="unameRow" hidden>Name<input id="uname" maxlength="20"></label><label>Email<input id="email" type="email" required></label><label>Password<input id="pass" type="password" minlength="6" required></label>
+ <button class="primary">Continue</button><p class="msg" id="authMsg"></p><a id="authToggle" class="link"></a></form></section>
+<section id="v-board" class="view" hidden><div class="card"><h2>Leaderboard</h2><div id="board"></div></div></section>
+<section id="v-dash" class="view" hidden><div class="card"><h2>Your dashboard</h2><div id="dash"></div></div></section>
+<section id="v-admin" class="view" hidden><div class="card"><h2>Manage questions</h2>
+ <form id="qForm" class="row"><input type="hidden" id="qid"><input id="qtext" placeholder="Question, e.g. 12 × 7" required><input id="qans" type="number" step="any" placeholder="Answer" required>
+ <select id="qdiff"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select><button class="primary" id="qsave">Add question</button><button type="button" id="qcancel" hidden>Cancel</button></form>
+ <p class="msg" id="adminMsg"></p><div class="scroll"><table><thead><tr><th>Question</th><th>Answer</th><th>Level</th><th></th></tr></thead><tbody id="qlist"></tbody></table></div></div></section>
+</main><script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
